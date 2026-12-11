@@ -393,12 +393,16 @@ func checkDB1b(t *testing.T, db *sql.DB, db2 *sql.DB) {
 
 func convert_mdb2sqlite(filenamemdb string, filenamedb string) {
 	log.Println("convert_mdb2sqlite")
-	konvertera(filenamemdb, filenamedb, true, false)
+	if err := konvertera(filenamemdb, filenamedb, true, false); err != nil {
+		log.Fatal(err)
+	}
 }
 
 func convert_sqlite2mdb(filenamedb string, filenamemdb string) {
 	log.Println("convert_sqlite2mdb")
-	konvertera(filenamemdb, filenamedb, false, true)
+	if err := konvertera(filenamemdb, filenamedb, false, true); err != nil {
+		log.Fatal(err)
+	}
 }
 
 func countrows(db *sql.DB, table string) int {
